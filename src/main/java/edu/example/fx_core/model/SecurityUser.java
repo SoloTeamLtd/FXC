@@ -1,4 +1,4 @@
-package edu.example.fx_core.domain;
+package edu.example.fx_core.model;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

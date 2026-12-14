@@ -1,23 +1,28 @@
-package edu.example.fx_core.domain;
+package edu.example.fx_core.model;
 
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 @Entity
-@Table(name = "app_users")
+@Table(name = "user_entities")
+@Builder
 @Getter
 @Setter
-public class AppUser {
+@NoArgsConstructor
+@AllArgsConstructor
+public class UserEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", updatable = false, nullable = false)
     private UUID id;
+
+    private String name;
 
     @Column(name = "email", nullable = false, unique = true)
     private String email;
@@ -26,13 +31,14 @@ public class AppUser {
     private String phone;
 
     @Column(name = "password_hash", nullable = false)
-    private String passwordHash;
+    private String password;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "status", length = 32, nullable = false)
     private UserStatus status;
 
     @Version
+    @Column(name = "version", nullable = false)
     private Long version;
 
     @ElementCollection(targetClass = UserRole.class, fetch = FetchType.EAGER)
@@ -42,14 +48,7 @@ public class AppUser {
     )
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false)
-    private Set<UserRole> roles = new HashSet<>();
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (!(o instanceof AppUser other)) return false;
-        return id != null && id.equals(other.getId());
-    }
+    private Set<UserRole> roles;
 
     @Override
     public int hashCode() {

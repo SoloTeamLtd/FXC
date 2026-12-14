@@ -1,4 +1,4 @@
-package edu.example.fx_core.domain;
+package edu.example.fx_core.model;
 
 public enum EntryType {
     DEBIT,

@@ -39,7 +39,7 @@ INSERT INTO currencies (code, name, symbol, scale) VALUES
                      ('CLF', 'Единица развития (Чили)', 'UF', 4),
                      ('UYW', 'Уругвайская условная единица', '$U', 4);
 
-CREATE TABLE app_user (
+CREATE TABLE user_entities (
                           id UUID PRIMARY KEY,
                           email VARCHAR(255) NOT NULL UNIQUE,
                           phone VARCHAR(32) UNIQUE,
@@ -49,7 +49,7 @@ CREATE TABLE app_user (
 );
 
 CREATE TABLE user_role (
-                           user_id UUID NOT NULL REFERENCES app_user(id) ON DELETE CASCADE,
+                           user_id UUID NOT NULL REFERENCES user_entities(id) ON DELETE CASCADE,
                            role VARCHAR(32) NOT NULL,
                            PRIMARY KEY (user_id, role)
 );
